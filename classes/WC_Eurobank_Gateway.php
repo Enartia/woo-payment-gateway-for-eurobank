@@ -43,7 +43,7 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
      * Tags and attributes the redirect form may contain when it is echoed through wp_kses().
      */
     public const FORM_ALLOWED_HTML = array(
-        'form'  => array( 'action' => true, 'method' => true, 'id' => true, 'target' => true, 'accept-charset' => true ),
+        'form'  => array( 'action' => true, 'method' => true, 'id' => true, 'target' => true, 'accept-charset' => true, 'data-eurobank-redirect-message' => true ),
         'input' => array( 'type' => true, 'id' => true, 'name' => true, 'value' => true ),
     );
 
@@ -400,28 +400,7 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
         $country    = sanitize_text_field( $order->get_billing_country() );
         $state_code = sanitize_text_field( $order->get_billing_state() );
 
-        wc_enqueue_js( '
-             $.blockUI({
-             message: "' . esc_js( __( 'Thank you for your order. We are now redirecting you to Eurobank to make payment.', 'woo-payment-gateway-for-eurobank' ) ) . '",
-             baseZ: 99999,
-             overlayCSS:
-             {
-             background: "#fff",
-             opacity: 0.6
-             },
-             css: {
-             padding:        "20px",
-             zindex:         "9999999",
-             textAlign:      "center",
-             color:          "#555",
-             border:         "3px solid #aaa",
-             backgroundColor:"#fff",
-             cursor:         "wait",
-             lineHeight:        "24px",
-             }
-             });
-             jQuery("#eb_payment_form").submit();
-             ' );
+        $this->enqueue_redirect_script();
 
         $_SESSION['order_id'] = $order_id;
         WC()->session->set( 'eb_order_id', $order_id );
@@ -478,7 +457,7 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
 
         $send_it_2 = $this->test_mode !== "yes" ? "https://vpos.eurocommerce.gr/vpos/shophandlermpi" : "https://eurocommerce-test.cardlink.gr/vpos/shophandlermpi";
 
-        $html = '<form action="' . esc_url( $send_it_2 ) . '" method="post" id="eb_payment_form" target="_top" accept-charset="UTF-8">';
+        $html = '<form action="' . esc_url( $send_it_2 ) . '" method="post" id="eb_payment_form" target="_top" accept-charset="UTF-8" data-eurobank-redirect-message="' . esc_attr__( 'Thank you for your order. We are now redirecting you to Eurobank to make payment.', 'woo-payment-gateway-for-eurobank' ) . '">';
 
         foreach ( $form_data_array as $key => $value ) {
             $html  .= '<input type="hidden" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( iconv( 'utf-8', 'utf-8//IGNORE', (string) $value ) ) . '"/>';
@@ -488,6 +467,25 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
         $html  .= '</form>';
 
         return $html;
+    }
+
+    /**
+     * Load the script that shows the redirect overlay and submits the bank form.
+     *
+     * Called while the order-pay page renders, so WordPress prints it in the footer.
+     *
+     * @return void
+     */
+    protected function enqueue_redirect_script() {
+        $blockui = wp_script_is( 'wc-jquery-blockui', 'registered' ) ? 'wc-jquery-blockui' : 'jquery-blockui';
+
+        wp_enqueue_script(
+            'eurobank-redirect-to-bank',
+            plugins_url( 'assets/js/redirect-to-bank.js', dirname( __FILE__ ) ),
+            array( 'jquery', $blockui ),
+            Application::VERSION,
+            true
+        );
     }
 
     /**
