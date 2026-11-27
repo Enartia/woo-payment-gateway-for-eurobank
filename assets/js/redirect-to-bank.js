@@ -11,7 +11,8 @@
 
 		if ( typeof $.blockUI === 'function' ) {
 			$.blockUI( {
-				message: $form.attr( 'data-eurobank-redirect-message' ),
+				// Text node in a span: blockUI appends a string as HTML, and a translation may hold markup.
+				message: $( '<span/>' ).text( $form.attr( 'data-eurobank-redirect-message' ) ),
 				baseZ: 99999,
 				overlayCSS: { background: '#fff', opacity: 0.6 },
 				css: {
