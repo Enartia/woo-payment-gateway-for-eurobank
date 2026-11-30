@@ -494,9 +494,11 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
     /**
      * Highest number of installments the merchant allows for an order or cart of this amount.
      *
-     * With "eb_installments_variation" filled ("80:2, 160:4"), the highest count whose minimum the amount reaches
-     * applies and "pb_installments" is ignored, as the settings page describes. Checkout shows this many
-     * options, and process_payment() and the bank form cap a posted or stored count to it.
+     * With "eb_installments_variation" filled ("80:2, 160:4"), the rule with the highest minimum the amount
+     * reaches applies and "pb_installments" is ignored, as the settings page describes. A later rule with a
+     * higher minimum may lower the count ("80:12, 160:4" allows 4 from 160). On equal minimums the last rule
+     * wins, as before 2.1.3. An empty value or "0" means no rules. Checkout shows this many options, and
+     * process_payment() and the bank form cap a posted or stored count to it.
      *
      * @param float|string $amount Order or cart total.
      * @return int Between 1 and 24.
@@ -504,15 +506,18 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
     public function get_max_installments( $amount ) {
         $max = (int) $this->pb_installments;
 
-        if ( $this->eb_installments_variation !== '' ) {
-            $max = 1;
+        if ( ! empty( $this->eb_installments_variation ) ) {
+            $max       = 1;
+            $threshold = null;
             foreach ( explode( ',', $this->eb_installments_variation ) as $rule ) {
                 $parts = array_map( 'trim', explode( ':', $rule ) );
                 if ( count( $parts ) !== 2 || ! is_numeric( $parts[0] ) || ! is_numeric( $parts[1] ) ) {
                     continue;
                 }
-                if ( (float) $amount >= (float) $parts[0] ) {
-                    $max = max( $max, (int) $parts[1] );
+                $minimum = (float) $parts[0];
+                if ( (float) $amount >= $minimum && ( null === $threshold || $minimum >= $threshold ) ) {
+                    $threshold = $minimum;
+                    $max       = (int) $parts[1];
                 }
             }
         }
