@@ -477,19 +477,15 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
      * @return void
      */
     protected function enqueue_redirect_script() {
-        // The overlay is optional: the script submits the form without blockUI, so it must still load when neither handle is registered.
-        $deps = array( 'jquery' );
-        foreach ( array( 'wc-jquery-blockui', 'jquery-blockui' ) as $blockui ) {
-            if ( wp_script_is( $blockui, 'registered' ) ) {
-                $deps[] = $blockui;
-                break;
-            }
-        }
+        // The overlay is optional. Queue blockUI by handle name instead of making it a dependency: a dependency that cannot resolve
+        // makes WordPress drop this script, which must always run to submit the form. A queued handle that cannot resolve drops
+        // only itself, and WordPress queues it as soon as it is registered, which on a block theme is after this method runs.
+        wp_enqueue_script( 'wc-jquery-blockui' );
 
         wp_enqueue_script(
             'eurobank-redirect-to-bank',
             plugins_url( 'assets/js/redirect-to-bank.js', dirname( __FILE__ ) ),
-            $deps,
+            array( 'jquery' ),
             Application::VERSION,
             true
         );
