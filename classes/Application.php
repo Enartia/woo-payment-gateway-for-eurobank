@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Application {
     public const PLUGIN_TITLE = 'Payment Gateway – Credit card via Eurobank';
     public const TEXT_DOMAIN  = 'woo-payment-gateway-for-eurobank';
-    public const VERSION      = '2.1.2';
+    public const VERSION      = '2.1.3';
 
     private $entrypoint_path;
 
@@ -44,14 +44,15 @@ class Application {
     }
 
     public function eurobank_message() {
-        $order_id = absint( get_query_var( 'order-received' ) );
-        $order    = new \WC_Order( $order_id );
-        if ( method_exists( $order, 'get_payment_method' ) ) {
-            $payment_method = $order->get_payment_method();
-        } else {
-            $payment_method = $order->payment_method;
+        if ( ! is_order_received_page() ) {
+            return;
         }
-        if ( is_order_received_page() && ( 'eurobank_gateway' == $payment_method ) ) {
+
+        // wc_get_order() returns false for an unknown id, where new WC_Order() throws and the page gives a 500,
+        // and a WC_Order_Refund for a refund id, which has no get_payment_method().
+        $order = wc_get_order( absint( get_query_var( 'order-received' ) ) );
+
+        if ( $order instanceof \WC_Order && 'eurobank_gateway' === $order->get_payment_method() ) {
             $eurobank_message = $order->get_meta( '_eurobank_message', true );
 
             if ( ! empty( $eurobank_message ) ) {
