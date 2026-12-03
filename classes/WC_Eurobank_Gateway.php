@@ -711,7 +711,8 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
         }
 
         $order = wc_get_order( absint( $matches[1] ) );
-        if ( ! $order || ! in_array( $order->get_payment_method(), static::OWN_PAYMENT_METHODS, true ) ) {
+        // A refund ID gives a WC_Order_Refund, which has no get_payment_method().
+        if ( ! $order instanceof \WC_Order || ! in_array( $order->get_payment_method(), static::OWN_PAYMENT_METHODS, true ) ) {
             $this->safe_log( 'Eurobank: response rejected, order not found or not paid with Eurobank' );
             return false;
         }
