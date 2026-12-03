@@ -1,8 +1,15 @@
 <?php
 /**
- * Stand-ins for the WordPress and WooCommerce code that Application::eurobank_message() calls.
+ * Stand-ins for the WordPress and WooCommerce code that Application::eurobank_message() and
+ * WC_Eurobank_Gateway::authenticate_response() call.
  * The class tree follows WooCommerce: get_payment_method() exists only on WC_Order.
  */
+
+/**
+ * Parent of the gateway class. The tests skip the gateway constructor, so nothing of it is needed.
+ */
+class WC_Payment_Gateway {
+}
 
 /**
  * A deletion takes effect only in save_meta_data(), the way WooCommerce writes it to the database.
