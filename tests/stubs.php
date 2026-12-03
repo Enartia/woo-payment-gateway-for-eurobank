@@ -4,20 +4,29 @@
  * The class tree follows WooCommerce: get_payment_method() exists only on WC_Order.
  */
 
+/**
+ * A deletion takes effect only in save_meta_data(), the way WooCommerce writes it to the database.
+ * The tests reuse one object across visits, so a deletion that is never saved shows up again.
+ */
 class WC_Data {
-	public $meta         = array();
-	public $deleted_meta = array();
+	public $meta            = array();
+	public $pending_deletes = array();
+	public $deleted_meta    = array();
 
 	public function get_meta( $key = '', $single = true, $context = 'view' ) {
 		return isset( $this->meta[ $key ] ) ? $this->meta[ $key ] : '';
 	}
 
 	public function delete_meta_data( $key ) {
-		unset( $this->meta[ $key ] );
-		$this->deleted_meta[] = $key;
+		$this->pending_deletes[] = $key;
 	}
 
 	public function save_meta_data() {
+		foreach ( $this->pending_deletes as $key ) {
+			unset( $this->meta[ $key ] );
+			$this->deleted_meta[] = $key;
+		}
+		$this->pending_deletes = array();
 	}
 }
 
