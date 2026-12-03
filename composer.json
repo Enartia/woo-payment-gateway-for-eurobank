@@ -1,0 +1,17 @@
+{
+    "name": "enartia/woo-payment-gateway-for-eurobank",
+    "description": "Development tooling for the Eurobank payment gateway. Not part of the wordpress.org release.",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "require-dev": {
+        "phpunit/phpunit": "^9.6"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.0"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}

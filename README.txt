@@ -53,7 +53,7 @@ but not versions from 10+ years ago.
 == Changelog ==
 
 = 2.1.3 =
-* Fix: the order-received page no longer gives an error (HTTP 500) for an unknown order number.
+* Fix: the order-received page no longer gives an error (HTTP 500) for an unknown order number or a refund number.
 * The number of installments follows the configured maximum for the order amount.
 * Tested with WordPress 7.2 and WooCommerce 11.3.1.
 * The redirect to the bank loads from a script file instead of the deprecated wc_enqueue_js().
