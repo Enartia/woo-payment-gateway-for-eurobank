@@ -28,7 +28,6 @@
 			} );
 		}
 
-		$( '.payment_buttons' ).hide();
 		$form.trigger( 'submit' );
 	} );
 }( jQuery ) );
