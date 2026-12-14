@@ -57,6 +57,7 @@ but not versions from 10+ years ago.
 * The number of installments follows the configured maximum for the order amount.
 * Tested with WordPress 7.2 and WooCommerce 11.3.1.
 * The redirect to the bank loads from a script file instead of the deprecated wc_enqueue_js().
+* The default checkout title and description mention IRIS.
 
 = 2.1.2 =
 Security: bank responses are now rejected unless signed with the configured secret and matching the order's gateway, amount and currency.

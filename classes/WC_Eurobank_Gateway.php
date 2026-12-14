@@ -169,13 +169,13 @@ class WC_Eurobank_Gateway extends \WC_Payment_Gateway {
                 'type'        => 'text',
                 'description' => __( 'This controls the title which the user sees during checkout.', 'woo-payment-gateway-for-eurobank' ),
                 'desc_tip'    => false,
-                'default'     => __( 'Credit card via Eurobank', 'woo-payment-gateway-for-eurobank' ),
+                'default'     => __( 'Pay via IRIS or credit card at Eurobank', 'woo-payment-gateway-for-eurobank' ),
             ),
             'description'               => array(
                 'title'       => __( 'Description', 'woo-payment-gateway-for-eurobank' ),
                 'type'        => 'textarea',
                 'description' => __( 'This controls the description which the user sees during checkout.', 'woo-payment-gateway-for-eurobank' ),
-                'default'     => __( 'Pay Via Eurobank: Accepts  Mastercard, Visa cards and etc.', 'woo-payment-gateway-for-eurobank' ),
+                'default'     => __( 'Pay Via Eurobank: Accepts IRIS, Mastercard, Visa cards and etc.', 'woo-payment-gateway-for-eurobank' ),
             ),
             'eb_render_logo'            => array(
                 'title'       => __( 'Display the logo of EuroBank', 'woo-payment-gateway-for-eurobank' ),

@@ -103,8 +103,8 @@ msgid "This controls the title which the user sees during checkout."
 msgstr "Ελέγχει το τίτλο που εμφανίζεται στο χρήστη κατά τη πληρωμή."
 
 #: classes/WC_Eurobank_Gateway.php:164
-msgid "Credit card via Eurobank"
-msgstr "Με κάρτα μέσω Eurobank"
+msgid "Pay via IRIS or credit card at Eurobank"
+msgstr "Με IRIS ή κάρτα μέσω Eurobank"
 
 #: classes/WC_Eurobank_Gateway.php:167
 msgid "Description"
@@ -115,8 +115,8 @@ msgid "This controls the description which the user sees during checkout."
 msgstr "Ελέγχει την περιγραφή που εμφανίζεται στον χρήστη κατά τη πληρωμή."
 
 #: classes/WC_Eurobank_Gateway.php:170
-msgid "Pay Via Eurobank: Accepts  Mastercard, Visa cards and etc."
-msgstr "Πληρωμή μέσω Τράπεζας Eurobank: Δέχεται Mastercard, Visa και Maestro."
+msgid "Pay Via Eurobank: Accepts IRIS, Mastercard, Visa cards and etc."
+msgstr "Πληρωμή μέσω Τράπεζας Eurobank: Δέχεται IRIS, Mastercard, Visa και Maestro."
 
 #: classes/WC_Eurobank_Gateway.php:173
 msgid "Display the logo of EuroBank"
